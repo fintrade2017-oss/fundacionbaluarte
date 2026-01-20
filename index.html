@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundación Baluarte | El Oasis de la Cúpula</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --color-primary: #0a192f; /* Deep Navy */
+            --color-secondary: #112240; /* Lighter Navy */
+            --color-accent: #c5a059; /* Gold/Luxury */
+            --color-text: #ccd6f6; /* Off-white */
+            --color-text-heading: #ffffff;
+            --color-white: #ffffff;
+            --color-bg-light: #f4f7f6;
+            --color-bg-gold-light: #fbf8f3; /* Pale gold for finance section */
+            --font-heading: 'Times New Roman', Times, serif;
+            --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --container-width: 1100px;
+            --spacing-section: 80px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg-light);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- LANGUAGE TOGGLE LOGIC --- */
+        body[data-lang="en"] .lang-es { display: none !important; }
+        body[data-lang="es"] .lang-en { display: none !important; }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3rem; line-height: 1.1; }
+        h2 { font-size: 2rem; position: relative; padding-bottom: 15px; margin-bottom: 40px; text-align: center; }
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--color-accent);
+        }
+        h3 { font-size: 1.5rem; color: var(--color-primary); }
+        
+        p { margin-bottom: 1.5rem; color: #555; }
+        strong { color: var(--color-primary); font-weight: 700; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .text-center { text-align: center; }
+        .text-gold { color: var(--color-accent); }
+        .bg-dark { background-color: var(--color-primary); color: var(--color-text); }
+        .bg-dark h2, .bg-dark h3, .bg-dark p { color: var(--color-text); }
+        .bg-dark h2::after { background-color: var(--color-white); }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: transparent;
+        }
+        .btn:hover {
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+        }
+        .lang-switch {
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--color-white);
+            margin-left: 20px;
+            font-size: 0.75rem;
+            padding: 8px 15px;
+        }
+        .lang-switch:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--color-white);
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background-color: var(--color-primary);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--color-white);
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+        .logo img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+        .logo-text span {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--color-accent);
+            font-family: var(--font-body);
+        }
+
+        /* --- HERO SECTION (VIDEO) --- */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-white);
+            overflow: hidden;
+        }
+        /* Video Background */
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        /* Gradient Overlay for readability */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.6));
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+        .hero h1 { color: var(--color-white); font-size: 3.5rem; margin-bottom: 20px; }
+        .hero p { color: #d1d5db; font-size: 1.2rem; margin-bottom: 30px; }
+        .hero-subtitle {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--color-accent);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* --- PROCESS FLOW SECTION --- */
+        .process-section {
+            padding: 100px 0;
+        }
+        .process-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: var(--color-white);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .process-col {
+            padding: 60px 40px;
+            position: relative;
+        }
+        .process-col.buyer {
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            border-right: 1px solid #eee;
+        }
+        .process-col.foundation {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+        .process-header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 2px solid rgba(197, 160, 89, 0.2);
+            padding-bottom: 20px;
+        }
+        .process-header h3 {
+            font-size: 1.8rem;
+            color: inherit;
+        }
+        .process-header span {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .step {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+        .step::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(197, 160, 89, 0.1);
+            border: 2px solid var(--color-accent);
+            border-radius: 50%;
+            z-index: 2;
+        }
+        .step::after {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 45px;
+            bottom: -40px;
+            width: 2px;
+            background-color: rgba(197, 160, 89, 0.3);
+            z-index: 1;
+        }
+        .step:last-child::after { display: none; }
+        
+        .step-number {
+            position: absolute;
+            left: 12px;
+            top: 10px;
+            font-weight: bold;
+            color: var(--color-accent);
+            z-index: 3;
+            font-family: var(--font-heading);
+        }
+
+        .foundation .step::before { background-color: rgba(197, 160, 89, 0.2); }
+
+        /* --- MORTGAGE SECTION --- */
+        .mortgage-section {
+            padding: 100px 0;
+            background-color: var(--color-bg-gold-light);
+            border-top: 1px solid #e0d5c5;
+            border-bottom: 1px solid #e0d5c5;
+        }
+        .mortgage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .mortgage-card {
+            background: #fff;
+            padding: 30px;
+            border: 1px solid #e0d5c5;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .mortgage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-color: var(--color-accent);
+        }
+        .mortgage-icon {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .scenario-box {
+            background: var(--color-primary);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .scenario-box::before {
+            content: 'SECURITY NET';
+            position: absolute;
+            top: -10px;
+            right: -20px;
+            font-size: 6rem;
+            color: rgba(255,255,255,0.03);
+            font-weight: bold;
+            z-index: 0;
+            font-family: var(--font-heading);
+        }
+        .scenario-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* --- ZARAGOZA SIMULATION SECTION --- */
+        .simulation-section {
+            padding: 100px 0;
+            background-color: var(--color-white);
+        }
+        .simulation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .simulation-box {
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .simulation-header {
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .calc-row.total {
+            border-top: 2px solid var(--color-primary);
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            padding-top: 15px;
+            color: var(--color-primary);
+        }
+        .calc-row.highlight {
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+        .highlight-box {
+            background-color: var(--color-bg-gold-light);
+            border-left: 4px solid var(--color-accent);
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .highlight-number {
+            font-size: 2.5rem;
+            color: var(--color-accent);
+            font-family: var(--font-heading);
+            display: block;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        /* --- GRID CARDS --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+        
+        .card {
+            background: var(--color-white);
+            padding: 30px;
+            border-top: 3px solid var(--color-accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .bg-dark .card {
+            background: var(--color-secondary);
+            border-top: 3px solid var(--color-accent);
+        }
+        .card-icon {
+            font-size: 2rem;
+            color: var(--color-accent);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* --- TABLES --- */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 40px 0;
+            background: var(--color-white);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            font-family: var(--font-heading);
+        }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* --- SECTIONS SPECIFIC --- */
+        section { padding: var(--spacing-section) 0; }
+        
+        .legal-box {
+            border-left: 4px solid var(--color-accent);
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 20px;
+        }
+        .legal-text {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #8892b0;
+            line-height: 1.8;
+        }
+        .bg-dark .legal-text { color: #a8b2d1; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #020c1b;
+            color: #8892b0;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .hero { height: auto; padding: 100px 0; }
+            .nav-container { flex-direction: column; gap: 15px; }
+            .lang-switch { margin-left: 0; }
+            .process-container { grid-template-columns: 1fr; }
+            .process-col.foundation { border-top: 10px solid var(--color-accent); }
+            .process-col.buyer { border-right: none; border-bottom: 10px solid var(--color-accent); }
+            .mortgage-grid { grid-template-columns: 1fr; }
+            .scenario-content { grid-template-columns: 1fr; }
+            .simulation-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body data-lang="es">
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="Fundación Baluarte Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2rem; color:var(--color-accent);\'>FB</span>'">
+                <div>
+                    FUNDACIÓN BALUARTE
+                    <span>by Shima Special Investment 2026</span>
+                </div>
+            </a>
+            <nav>
+                <button class="btn lang-switch" onclick="toggleLanguage()">
+                    <span class="lang-es">English Version</span>
+                    <span class="lang-en">Versión Español</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero with Video Background -->
+    <section class="hero">
+        <!-- Video Element -->
+        <video class="hero-video" autoplay muted loop playsinline poster="https://picsum.photos/seed/poster/1920/1080">
+            <source src="video/video.mp4" type="video/mp4">
+            <!-- Fallback if video fails to load -->
+            Your browser does not support the video tag.
+        </video>
+
+        <div class="hero-content">
+            <span class="hero-subtitle lang-es">RESUMEN ESTRATÉGICO</span>
+            <span class="hero-subtitle lang-en">STRATEGIC SUMMARY</span>
+            
+            <h1 class="lang-es">EL OASIS DE LA CÚPULA</h1>
+            <h1 class="lang-en">THE DOME OASIS</h1>
+            
+            <p class="lang-es">Donde el Networking del Linaje se encuentra con la Seguridad Absoluta.</p>
+            <p class="lang-en">Where Lineage Networking meets Absolute Security.</p>
+            
+            <a href="#process" class="btn">
+                <span class="lang-es">VER PROCESO DE COMPRA</span>
+                <span class="lang-en">VIEW PURCHASE PROCESS</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Concept Section -->
+        <section id="concept">
+            <div class="container">
+                <h2 class="lang-es">1. El Concepto: "El Networking del Linaje"</h2>
+                <h2 class="lang-en">1. The Concept: "Lineage Networking"</h2>
+                
+                <div class="grid-2">
+                    <div>
+                        <p class="lang-es">
+                            Baluarte no ofrece simples zonas comunes; ofrece <strong>Zonas de Relación Protegidas</strong>. 
+                            El solárium y la piscina no son solo para el ocio, sino el centro neurálgico donde los propietarios (los 500 elegidos) 
+                            conectan en un entorno de confianza absoluta.
+                        </p>
+                        <p class="lang-en">
+                            Baluarte does not offer simple common areas; it offers <strong>Protected Relationship Zones</strong>.
+                            The solarium and pool are not just for leisure, but the neural hub where owners (the 500 chosen) 
+                            connect in an environment of absolute trust.
+                        </p>
+                    </div>
+                    <div class="text-center" style="display:flex; align-items:center; justify-content:center;">
+                        <!-- LOGO APPEARS HERE NOW -->
+                        <img src="pisfundacion.png" alt="Fundación Baluarte" style="max-width: 100%; height: auto; max-height: 400px; object-fit: contain;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACQUISITION PROCESS SECTION -->
+        <section id="process" class="bg-dark process-section">
+            <div class="container">
+                <h2 class="lang-es">EL MECANISMO DE ADQUISICIÓN</h2>
+                <h2 class="lang-en">THE ACQUISITION MECHANISM</h2>
+                <p class="text-center lang-es" style="max-width: 600px; margin: 0 auto 50px auto;">
+                    Una transacción única que garantiza la integridad del activo y del vecindario.
+                </p>
+                <p class="text-center lang-en" style="max-width: 600px; margin: 0 auto 50px auto;">
+                    A unique transaction that guarantees the integrity of the asset and the neighborhood.
+                </p>
+
+                <div class="process-container">
+                    <!-- Buyer Side -->
+                    <div class="process-col buyer">
+                        <div class="process-header">
+                            <span class="lang-es">VARIANTE DEL COMPRADOR</span>
+                            <span class="lang-en">BUYER VARIANT</span>
+                            <h3><span class="lang-es">Su Camino</span><span class="lang-en">Your Path</span></h3>
+                        </div>
+
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <h4><span class="lang-es">Reserva de Interés</span><span class="lang-en">Interest Reservation</span></h4>
+                            <p class="lang-es">Formalización de la reserva de la unidad seleccionida mediante contrato privado y entrega de señal.</p>
+                            <p class="lang-en">Formalization of the reservation of the selected unit via private contract and delivery of a deposit.</p>
+                        </div>
+
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <h4><span class="lang-es">Auditoría de Idoneidad</span><span class="lang-en">Suitability Audit</span></h4>
+                            <p class="lang-es">Presentación de documentación económica y de antecedentes para el "Examen de Idoneidad" del Patronato.</p>
+                            <p class="lang-en">Submission of economic and background documentation for the Board's "Suitability Examination".</p>
+                        </div>
+
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <h4><span class="lang-es">Firma de Títulos (A+B)</span><span class="lang-en">Signing of Titles (A+B)</span></h4>
+                            <p class="lang-es">Firma notarial de la propiedad (Título A) y adhesión a los Estatutos (Título B) simultáneamente.</p>
+                            <p class="lang-en">Notarial signing of the property (Title A) and adherence to the Statutes (Title B) simultaneously.</p>
+                        </div>
+
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <h4><span class="lang-es">Activación Biométrica</span><span class="lang-en">Biometric Activation</span></h4>
+                            <p class="lang-es">Registro de huella/facial y entrega de credenciales digitales. Acceso inmediato a la zona de relación.</p>
+                            <p class="lang-en">Fingerprint/face registration and delivery of digital credentials. Immediate access to the relationship zone.</p>
+                        </div>
+                    </div>
+
+                    <!-- Foundation Side -->
+                    <div class="process-col foundation">
+                        <div class="process-header">
+                            <span class="lang-es">VARIANTE DE LA FUNDACIÓN</span>
+                            <span class="lang-en">FOUNDATION VARIANT</span>
+                            <h3><span class="lang-es">El Filtro</span><span class="lang-en">The Filter</span></h3>
+                        </div>
+
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <h4><span class="lang-es">Pre-validación Técnica</span><span class="lang-en">Technical Pre-validation</span></h4>
+                            <p class="lang-es">Comprobación de disponibilidad de la unidad y bloqueo temporal en el sistema mientras se inicia el proceso.</p>
+                            <p class="lang-en">Verification of unit availability and temporary lock in the system while the process initiates.</p>
+                        </div>
+
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <h4><span class="lang-es">Análisis Profundo</span><span class="lang-en">Deep Analysis</span></h4>
+                            <p class="lang-es">El Patronato revisa el origen lícito de fondos, trayectoria profesional y reputación pública del comprador.</p>
+                            <p class="lang-en">The Board reviews the lawful origin of funds, professional career, and public reputation of the buyer.</p>
+                        </div>
+
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <h4><span class="lang-es">Aprobación y Nota Marginal</span><span class="lang-en">Approval and Marginal Note</span></h4>
+                            <p class="lang-es">Firma del acta de admisión e inscripción de la "Nota Marginal" en el Registro de la Propiedad.</p>
+                            <p class="lang-en">Signing of the admission act and registration of the "Marginal Note" in the Property Registry.</p>
+                        </div>
+
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <h4><span class="lang-es">Bienvenida al Santuario</span><span class="lang-en">Welcome to the Sanctuary</span></h4>
+                            <p class="lang-es">Activación de la Membresía en la red neuronal del edificio. El comprador pasa a ser parte del "Linaje".</p>
+                            <p class="lang-en">Activation of Membership in the building's neural network. The buyer becomes part of the "Lineage".</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MORTGAGE SECTION -->
+        <section id="mortgage" class="mortgage-section">
+            <div class="container">
+                <h2 class="lang-es">LA SOLUCIÓN FINANCIERA</h2>
+                <h2 class="lang-en">THE FINANCIAL SOLUTION</h2>
+                <p class="text-center lang-es" style="max-width: 700px; margin: 0 auto 40px auto;">
+                    Para un banco, la Nota Marginal puede parecer un obstáculo, pero si se estructura bien, el banco verá en Baluarte una garantía de que el activo nunca perderá valor.
+                </p>
+                <p class="text-center lang-en" style="max-width: 700px; margin: 0 auto 40px auto;">
+                    For a bank, the Marginal Note may seem like an obstacle, but if structured correctly, the bank will see Baluarte as a guarantee that the asset will never lose value.
+                </p>
+
+                <div class="mortgage-grid">
+                    <div class="mortgage-card">
+                        <span class="mortgage-icon">🏛️</span>
+                        <h4 class="lang-es">1. Tasación Premium</h4>
+                        <h4 class="lang-en">1. Premium Valuation</h4>
+                        <p class="lang-es" style="font-size: 0.9rem;">
+                            El banco envía a un tasador. Los acabados de Porcelanosa, la seguridad biométrica y el solárium privado elevan el valor del Título A al máximo nivel del mercado.
+                        </p>
+                        <p class="lang-en" style="font-size: 0.9rem;">
+                            The bank sends an appraiser. Porcelanosa finishes, biometric security, and the private solarium raise the value of Title A to the highest market level.
+                        </p>
+                    </div>
+                    <div class="mortgage-card">
+                        <span class="mortgage-icon">📜</span>
+                        <h4 class="lang-es">2. Acuerdo de Rango</h4>
+                        <h4 class="lang-en">2. Ranking Agreement</h4>
+                        <p class="lang-es" style="font-size: 0.9rem;">
+                            La Fundación firma que la Hipoteca tiene prioridad sobre su derecho de compra. El Banco va primero en la fila para cobrar. A cambio, el Banco respeta la exclusividad de Baluarte.
+                        </p>
+                        <p class="lang-en" style="font-size: 0.9rem;">
+                            The Foundation signs that the Mortgage has priority over its right to purchase. The Bank goes first in line to collect. In exchange, the Bank respects Baluarte's exclusivity.
+                        </p>
+                    </div>
+                    <div class="mortgage-card">
+                        <span class="mortgage-icon">🖊️</span>
+                        <h4 class="lang-es">3. Operación Notarial</h4>
+                        <h4 class="lang-en">3. Notary Operation</h4>
+                        <p class="lang-es" style="font-size: 0.9rem;">
+                            En la misma mesa se sientan 4 partes: Comprador, Vendedor, Banco y Fundación. Todo se firma en un solo acto para garantizar la seguridad jurídica total.
+                        </p>
+                        <p class="lang-en" style="font-size: 0.9rem;">
+                            Four parties sit at the same table: Buyer, Seller, Bank, and Foundation. Everything is signed in a single act to guarantee total legal security.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="scenario-box">
+                    <div class="scenario-content">
+                        <div>
+                            <h3 class="text-white"><span class="lang-es">¿Qué pasa si hay embargo?</span><span class="lang-en">What happens in foreclosure?</span></h3>
+                            <p class="lang-es" style="opacity: 0.9;">
+                                Este es el mejor argumento para el comprador y el banco. Si el comprador deja de pagar la hipoteca, la Fundación activa su Derecho de Retracto para evitar subastas públicas ruidosas.
+                            </p>
+                            <p class="lang-en" style="opacity: 0.9;">
+                                This is the best argument for the buyer and the bank. If the buyer stops paying the mortgage, the Foundation activates its Right of Withdrawal to avoid noisy public auctions.
+                            </p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-left: 4px solid var(--color-accent);">
+                            <h4 class="text-gold"><span class="lang-es">Triángulo de Seguridad</span><span class="lang-en">Security Triangle</span></h4>
+                            <ul style="padding-left: 20px; font-size: 0.9rem;">
+                                <li class="lang-es">La Fundación paga la deuda al banco.</li>
+                                <li class="lang-en">The Foundation pays the debt to the bank.</li>
+                                <li class="lang-es">El Banco recupera su dinero rápido (sin juicios largos).</li>
+                                <li class="lang-en">The Bank recovers its money quickly (without long trials).</li>
+                                <li class="lang-es">La Fundación se queda con el piso para un miembro de su lista de espera.</li>
+                                <li class="lang-en">The Foundation keeps the apartment for a member on its waiting list.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ZARAGOZA SIMULATION SECTION (NEW) -->
+        <section id="zaragoza-simulation" class="simulation-section">
+            <div class="container">
+                <h2 class="lang-es">SIMULACIÓN DE COMPRA: BALUARTE ZARAGOZA</h2>
+                <h2 class="lang-en">PURCHASE SIMULATION: BALUARTE ZARAGOZA</h2>
+                <div class="text-center" style="margin-bottom: 50px;">
+                    <p class="lang-es"><strong>Precio del Inmueble: 500.000 €</strong> | Ubicación: Zaragoza (Aragón)</p>
+                    <p class="lang-en"><strong>Property Price: 500,000 €</strong> | Location: Zaragoza (Aragon)</p>
+                </div>
+
+                <div class="simulation-grid">
+                    <!-- Left: Costs -->
+                    <div class="simulation-box">
+                        <div class="simulation-header">
+                            <h3 class="lang-es">1. Impuestos y Gastos (Marco Legal Aragonés)</h3>
+                            <h3 class="lang-en">1. Taxes and Expenses (Aragon Legal Framework)</h3>
+                            <p class="lang-es" style="font-size: 0.85rem; color: #777;">En Aragón, el ITP tiene un tipo general del 8%, ventaja frente a otras comunidades.</p>
+                            <p class="lang-en" style="font-size: 0.85rem; color: #777;">In Aragon, ITP has a general rate of 8%, an advantage over other communities.</p>
+                        </div>
+                        
+                        <div class="calc-row">
+                            <span class="lang-es">Valor de la Vivienda</span>
+                            <span class="lang-en">Property Value</span>
+                            <strong>500.000 €</strong>
+                        </div>
+                        <div class="calc-row">
+                            <span class="lang-es">ITP (Aragón 8%)</span>
+                            <span class="lang-en">ITP (Aragon 8%)</span>
+                            <span>40.000 €</span>
+                        </div>
+                        <div class="calc-row">
+                            <span class="lang-es">Notaría, Registro y Gestoría</span>
+                            <span class="lang-en">Notary, Registry & Agency</span>
+                            <span>~1.750 €</span>
+                        </div>
+                        <div class="calc-row">
+                            <span class="lang-es">Aportación Entrada Fundación (1%)</span>
+                            <span class="lang-en">Foundation Entry Contribution (1%)</span>
+                            <span class="text-gold">5.000 €</span>
+                        </div>
+                        <div class="calc-row total">
+                            <span class="lang-es">TOTAL A INVERTIR</span>
+                            <span class="lang-en">TOTAL INVESTMENT</span>
+                            <span class="text-gold">546.750 €</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Fiscal Benefits -->
+                    <div class="simulation-box">
+                        <div class="simulation-header">
+                            <h3 class="lang-es">2. La Ventaja Fiscal en Aragón (IRPF)</h3>
+                            <h3 class="lang-en">2. Tax Advantage in Aragon (IRPF)</h3>
+                            <p class="lang-es" style="font-size: 0.85rem; color: #777;">Recuperación de inversión gracias a la Ley de Mecenazgo.</p>
+                            <p class="lang-en" style="font-size: 0.85rem; color: #777;">Investment recovery thanks to Patronage Law.</p>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4 class="lang-es">Cálculo de Deducción</h4>
+                            <h4 class="lang-en">Deduction Calculation</h4>
+                            <p class="lang-es">
+                                Cuota Mensual sugerida: 250 € (3.000 €/año).<br>
+                                Hacienda devuelve aprox. <strong>1.300 €</strong> al año.
+                            </p>
+                            <p class="lang-en">
+                                Suggested Monthly Fee: 250 € (3,000 €/yr).<br>
+                                Tax Office returns approx. <strong>1,300 €</strong> per year.
+                            </p>
+                        </div>
+
+                        <div class="calc-row highlight">
+                            <span class="lang-es">Coste Real del Servicio</span>
+                            <span class="lang-en">Real Service Cost</span>
+                            <strong>141 € / mes</strong>
+                        </div>
+                        <p class="lang-es" style="font-size: 0.8rem; margin-top: 10px;">
+                            *En una comunidad normal de Zaragoza pagaría ~300€/mes sin desgravar nada.
+                        </p>
+                        <p class="lang-en" style="font-size: 0.8rem; margin-top: 10px;">
+                            *In a normal community in Zaragoza you would pay ~300€/month with no tax deduction.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Why Zaragoza Text -->
+                <div class="grid-3" style="margin-top: 50px;">
+                    <div class="card">
+                        <h4 class="text-gold"><span class="lang-es">Poder Adquisitivo Discreto</span><span class="lang-en">Discreet Purchasing Power</span></h4>
+                        <p class="lang-es">El cliente de Zaragoza valora la exclusividad pero odia la ostentación. La Fundación protege su privacidad.</p>
+                        <p class="lang-en">The Zaragoza client values exclusivity but hates ostentation. The Foundation protects their privacy.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-gold"><span class="lang-es">Seguridad Jurídica</span><span class="lang-en">Legal Security</span></h4>
+                        <p class="lang-es">La nota marginal en el Registro de Zaragoza blindará el edificio contra la degradación.</p>
+                        <p class="lang-en">The marginal note in the Zaragoza Registry will shield the building against degradation.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-gold"><span class="lang-es">Valor del Activo</span><span class="lang-en">Asset Value</span></h4>
+                        <p class="lang-es">Un edificio con piscina infinity en zona prime se convierte en el activo más líquido de la ciudad.</p>
+                        <p class="lang-en">A building with an infinity pool in a prime area becomes the most liquid asset in the city.</p>
+                    </div>
+                </div>
+
+                <div style="background: var(--color-bg-gold-light); padding: 20px; border: 1px dashed var(--color-primary); margin-top: 40px; text-align: center;">
+                    <h4 class="lang-es">Resumen del Argumentario</h4>
+                    <h4 class="lang-en">Summary Argument</h4>
+                    <p class="lang-es">
+                        "Usted compra por 500.000 € un activo que el mercado valorará más cada año, paga menos impuestos que en una comunidad tradicional, y se asegura de que sus vecinos sean siempre de su confianza."
+                    </p>
+                    <p class="lang-en">
+                        "You buy an asset for 500,000 € that the market will value more each year, pay less taxes than in a traditional community, and ensure your neighbors are always trusted people."
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- END ZARAGOZA SIMULATION -->
+
+        <!-- Architecture & Segmentation -->
+        <section id="architecture" class="bg-dark">
+            <div class="container">
+                <h2 class="lang-es">2. Arquitectura y Segmentación</h2>
+                <h2 class="lang-en">2. Architecture and Segmentation</h2>
+                
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="card-icon">❖</span>
+                        <h3 class="lang-es">4 Comunidades Independientes</h3>
+                        <h3 class="lang-en">4 Independent Communities</h3>
+                        <p class="lang-es">El complejo se divide en 4 bloques autónomos. Cada uno con su propio solárium y piscina en la azotea.</p>
+                        <p class="lang-en">The complex is divided into 4 autonomous blocks. Each with its own rooftop solarium and pool.</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">👥</span>
+                        <h3 class="lang-es">Densidad Controlada</h3>
+                        <h3 class="lang-en">Controlled Density</h3>
+                        <p class="lang-es">Al fragmentar el uso, garantizamos que nunca haya más de 125 familias compartiendo un mismo espacio.</p>
+                        <p class="lang-en">By fragmenting usage, we guarantee that no more than 125 families will ever share the same space.</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">💎</span>
+                        <h3 class="lang-es">Repetición de Calidad</h3>
+                        <h3 class="lang-en">Quality Repetition</h3>
+                        <p class="lang-es">Materiales de Porcelanosa y tecnología de Hansgrohe asegurando el estándar de lujo uniforme.</p>
+                        <p class="lang-en">Porcelanosa materials and Hansgrohe technology ensuring a uniform luxury standard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Protocol Section -->
+        <section id="protocol">
+            <div class="container">
+                <h2 class="lang-es">3. El Protocolo de Honor</h2>
+                <h2 class="lang-en">3. The Honor Protocol</h2>
+                <p class="lang-es">Seguridad Humana + Tecnológica</p>
+                <p class="lang-en">Human + Technological Security</p>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h4 class="lang-es">Acceso Biométrico Restringido</h4>
+                        <h4 class="lang-en">Restricted Biometric Access</h4>
+                        <p class="lang-es">Solo los propietarios registrados pueden abrir las puertas de acceso a la azotea mediante escaneo facial o huella.</p>
+                        <p class="lang-en">Only registered owners can open rooftop access doors via facial scan or fingerprint.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="lang-es">Tutela Obligatoria</h4>
+                        <h4 class="lang-en">Mandatory Guardianship</h4>
+                        <p class="lang-es">Ningún invitado puede estar solo. El propietario debe "validar" al invitado y responsabilizarse de él.</p>
+                        <p class="lang-en">No guest can be alone. The owner must "validate" the guest and take responsibility for them.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="lang-es">Gestión vía App</h4>
+                        <h4 class="lang-en">App Management</h4>
+                        <p class="lang-es">Control total en la palma de la mano: quién entra, cuánto tiempo y en qué zonas.</p>
+                        <p class="lang-en">Total control in the palm of your hand: who enters, for how long, and in which zones.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Value Table -->
+        <section id="value-table">
+            <div class="container">
+                <h2 class="lang-es">Tabla de Valor para el Comprador</h2>
+                <h2 class="lang-en">Buyer Value Table</h2>
+                
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><span class="lang-es">Elemento</span><span class="lang-en">Element</span></th>
+                                <th><span class="lang-es">Aportación al Estilo de Vida</span><span class="lang-en">Lifestyle Contribution</span></th>
+                                <th><span class="lang-es">Valor de Mercado</span><span class="lang-en">Market Value</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Piscina Infinity</strong></td>
+                                <td class="lang-es">Estatus visual y relajación premium.</td>
+                                <td class="lang-en">Visual status and premium relaxation.</td>
+                                <td class="text-gold"><span class="lang-es">Alto impacto en preventa</span><span class="lang-en">High presale impact</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong><span class="lang-es">Acceso Tutelado</span><span class="lang-en">Tutored Access</span></strong></td>
+                                <td class="lang-es">Eliminación de extraños y "vulnerabilidades".</td>
+                                <td class="lang-en">Elimination of strangers and "vulnerabilities".</td>
+                                <td class="text-gold"><span class="lang-es">Certeza de seguridad total</span><span class="lang-en">Certainty of total security</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong><span class="lang-es">Independencia de Bloques</span><span class="lang-en">Block Independence</span></strong></td>
+                                <td class="lang-es">Privacidad radical y gestión ágil.</td>
+                                <td class="lang-en">Radical privacy and agile management.</td>
+                                <td class="text-gold"><span class="lang-es">Revalorización del activo</span><span class="lang-en">Asset revaluation</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>App de Identidad</strong></td>
+                                <td class="lang-es">Control soberano de su propiedad.</td>
+                                <td class="lang-en">Sovereign control of your property.</td>
+                                <td class="text-gold"><span class="lang-es">Diferenciación tecnológica única</span><span class="lang-en">Unique tech differentiation</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bylaws -->
+        <section class="bg-dark" id="bylaws">
+            <div class="container">
+                <h2 class="lang-es">ESTATUTOS DE LA FUNDACIÓN BALUARTE</h2>
+                <h2 class="lang-en">STATUTES OF THE BALUARTE FOUNDATION</h2>
+
+                <div class="grid-2">
+                    <div>
+                        <h3><span class="lang-es">I. Derecho de Admisión</span><span class="lang-en">I. Right of Admission</span></h3>
+                        <ul style="margin-left: 20px; color: #a8b2d1;">
+                            <li class="lang-es"><strong>Filtro de Identidad:</strong> Validación de antecedentes y origen de fondos por el Patronato.</li>
+                            <li class="lang-en"><strong>Identity Filter:</strong> Background check and proof of funds by the Board of Trustees.</li>
+                            <li class="lang-es"><strong>Compromiso de Silencio:</strong> Cláusula de confidencialidad sobre residentes y seguridad.</li>
+                            <li class="lang-en"><strong>Silence Commitment:</strong> Confidentiality clause regarding residents and security.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3><span class="lang-es">II. Protocolo de Invitados</span><span class="lang-en">II. Guest Protocol</span></h3>
+                        <ul style="margin-left: 20px; color: #a8b2d1;">
+                            <li class="lang-es"><strong>Vínculo Tutelar:</strong> El invitado no tiene derechos propios; es extensión de la voluntad del dueño.</li>
+                            <li class="lang-en"><strong>Tutorial Link:</strong> The guest has no rights of their own; they are an extension of the owner's will.</li>
+                            <li class="lang-es"><strong>Sanción:</strong> Conducta inapropiada del invitado imputable al propietario.</li>
+                            <li class="lang-en"><strong>Sanction:</strong> Guest misconduct is attributable to the owner.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3><span class="lang-es">Comparativa de Modelo: ¿Por qué Fundación?</span><span class="lang-en">Model Comparison: Why a Foundation?</span></h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><span class="lang-es">Característica</span><span class="lang-en">Feature</span></th>
+                                    <th><span class="lang-es">Comunidad Tradicional</span><span class="lang-en">Traditional Community</span></th>
+                                    <th><span class="text-gold">Fundación Baluarte</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="lang-es">Acceso</span><span class="lang-en">Access</span></td>
+                                    <td><span class="lang-es">Libre (quien paga, entra)</span><span class="lang-en">Free (whoever pays enters)</span></td>
+                                    <td class="text-gold"><span class="lang-es">Restringido (aprobación identidad)</span><span class="lang-en">Restricted (identity approval)</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="lang-es">Seguridad</span><span class="lang-en">Security</span></td>
+                                    <td><span class="lang-es">Conserje o cámaras básicas</span><span class="lang-en">Doorman or basic cameras</span></td>
+                                    <td class="text-gold"><span class="lang-es">Biometría y tutela de honor</span><span class="lang-en">Biometrics and honor tutelage</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="lang-es">Invitados</span><span class="lang-en">Guests</span></td>
+                                    <td><span class="lang-es">Uso libre</span><span class="lang-en">Free use</span></td>
+                                    <td class="text-gold"><span class="lang-es">Acceso vinculado al dueño</span><span class="lang-en">Access linked to owner</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Property Statutes (Legal) -->
+        <section id="statutes">
+            <div class="container">
+                <h2 class="lang-es">RÉGIMEN DE PROPIEDAD Y TRANSMISIÓN</h2>
+                <h2 class="lang-en">PROPERTY OWNERSHIP AND TRANSFER REGIME</h2>
+
+                <div class="grid-2">
+                    <div class="legal-box">
+                        <h4 class="text-gold"><span class="lang-es">ARTÍCULO 1: Tanteo y Retracto</span><span class="lang-en">ARTICLE 1: Right of First Refusal</span></h4>
+                        <p class="legal-text lang-es">La Fundación Baluarte ostenta un derecho de compra preferente sobre cualquier unidad (60 días para igualar oferta). Valoración supervisada para evitar especulación agresiva.</p>
+                        <p class="legal-text lang-en">The Baluarte Foundation holds a preferential purchase right over any unit (60 days to match offer). Valuation supervised to prevent aggressive speculation.</p>
+                    </div>
+                    <div class="legal-box">
+                        <h4 class="text-gold"><span class="lang-es">ARTÍCULO 2: Transmisión a Terceros</span><span class="lang-en">ARTICLE 2: Transfer to Third Parties</span></h4>
+                        <p class="legal-text lang-es">Homologación de Identidad: El comprador debe pasar el Examen de Idoneidad. Veto del Patronato reservado para riesgos reputacionales.</p>
+                        <p class="legal-text lang-en">Identity Homologation: Buyer must pass the Suitability Exam. Board veto reserved for reputational risks.</p>
+                    </div>
+                    <div class="legal-box">
+                        <h4 class="text-gold"><span class="lang-es">ARTÍCULO 3: Exclusión</span><span class="lang-en">ARTICLE 3: Exclusion</span></h4>
+                        <p class="legal-text lang-es">Propiedad condicionada al comportamiento. Venta forzosa y abandono en 30 días por violación grave de seguridad.</p>
+                        <p class="legal-text lang-en">Ownership conditioned on behavior. Forced sale and abandonment in 30 days for severe security breaches.</p>
+                    </div>
+                    <div class="legal-box">
+                        <h4 class="text-gold"><span class="lang-es">ARTÍCULO 4: Invitados</span><span class="lang-en">ARTICLE 4: Guests</span></h4>
+                        <p class="legal-text lang-es">El propietario actúa como avalista solidario de cualquier daño moral o material causado por sus invitados.</p>
+                        <p class="legal-text lang-en">The owner acts as joint surety for any moral or material damage caused by their guests.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Constitutive Act -->
+        <section class="bg-dark" id="act">
+            <div class="container">
+                <h2 class="lang-es">ACTA CONSTITUTIVA</h2>
+                <h2 class="lang-en">CONSTITUTIVE ACT</h2>
+                <p class="lang-es">Pilares de la Fundación para la Preservación de la Identidad.</p>
+                <p class="lang-en">Pillars of the Foundation for Identity Preservation.</p>
+
+                <div style="margin-top: 30px;">
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                        <strong class="text-gold">PILAR I:</strong>
+                        <div>
+                            <strong><span class="lang-es">El Objeto</span><span class="lang-en">The Object</span></strong>
+                            <p class="lang-es">Garantizar que arquitectura, tecnología y capital humano permanezcan protegidos de la degradación del mercado.</p>
+                            <p class="lang-en">Guarantee that architecture, technology, and human capital remain protected from market degradation.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                        <strong class="text-gold">PILAR II:</strong>
+                        <div>
+                            <strong><span class="lang-es">Propiedad Vinculada</span><span class="lang-en">Linked Property</span></strong>
+                            <p class="lang-es">Membresía Dominical. El uso del activo está supeditado al cumplimiento de los Estatutos de Honor.</p>
+                            <p class="lang-en">Dominical Membership. Use of the asset is subject to compliance with the Statutes of Honor.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                        <strong class="text-gold">PILAR III:</strong>
+                        <div>
+                            <strong><span class="lang-es">El Filtro de Idoneidad</span><span class="lang-en">The Suitability Filter</span></strong>
+                            <p class="lang-es">El Patronato aprueba miembros basándose en honorabilidad, solvencia y seguridad unánimes.</p>
+                            <p class="lang-en">The Board approves members based on unanimous honorability, solvency, and security criteria.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                        <strong class="text-gold">PILAR IV:</strong>
+                        <div>
+                            <strong><span class="lang-es">Autonomía de las Células</span><span class="lang-en">Cell Autonomy</span></strong>
+                            <p class="lang-es">Cuatro unidades de convivencia estancas (A, B, C, D) con gestión propia de soláriums.</p>
+                            <p class="lang-en">Four watertight coexistence units (A, B, C, D) with their own solarium management.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Annex & Fiscal -->
+        <section id="technical">
+            <div class="container">
+                <h2 class="lang-es">ANEXO TÉCNICO: MARCO REGISTRAL Y FISCAL</h2>
+                <h2 class="lang-en">TECHNICAL ANNEX: REGISTRY AND FISCAL FRAMEWORK</h2>
+
+                <div class="grid-2">
+                    <div>
+                        <h4><span class="lang-es">1. Doble Estructura Jurídica</span><span class="lang-en">1. Double Legal Structure</span></h4>
+                        <p class="lang-es">
+                            <strong>Título A:</strong> Propiedad plena (Notario/Registro).<br>
+                            <strong>Título B:</strong> Contrato de Adhesión a la Fundación (Membresía).
+                        </p>
+                        <p class="lang-en">
+                            <strong>Title A:</strong> Full ownership (Notary/Registry).<br>
+                            <strong>Title B:</strong> Foundation Adherence Contract (Membership).
+                        </p>
+                    </div>
+                    <div>
+                        <h4><span class="lang-es">2. Optimización Fiscal</span><span class="lang-en">2. Fiscal Optimization</span></h4>
+                        <p class="lang-es">
+                            Donaciones con deducción IRPF (Ley 49/2002). Exención de IVA en servicios bajo figura de "cuota de sostenimiento".
+                        </p>
+                        <p class="lang-en">
+                            Donations with IRPF deduction (Law 49/2002). VAT exemption on services under "maintenance fee" status.
+                        </p>
+                    </div>
+                    <div>
+                        <h4><span class="lang-es">3. Blindaje de Herederos</span><span class="lang-en">3. Heir Shielding</span></h4>
+                        <p class="lang-es">
+                            Requiere "ratificación de linaje". Si los herederos no mantienen el estándar, la Fundación activa el derecho de compra.
+                        </p>
+                        <p class="lang-en">
+                            Requires "lineage ratification". If heirs do not maintain the standard, the Foundation activates the right of purchase.
+                        </p>
+                    </div>
+                    <div>
+                        <h4><span class="lang-es">4. Nota Marginal</span><span class="lang-en">4. Marginal Note</span></h4>
+                        <p class="lang-es">
+                            Candado legal en el Registro de la Propiedad que impide ventas sin aprobación de la Fundación.
+                        </p>
+                        <p class="lang-en">
+                            Legal lock in the Property Registry preventing sales without Foundation approval.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; background: rgba(0,0,0,0.05); padding: 20px; border: 1px dashed var(--color-primary);">
+                    <h3 class="text-center"><span class="lang-es">TEXTO REGISTRAL (BORRADOR)</span><span class="lang-en">REGISTRY TEXT (DRAFT)</span></h3>
+                    <p class="legal-text text-center">
+                        "AFECCIÓN A RÉGIMEN FUNDACIONAL: La finca queda vinculada ob rem a los Estatutos de la Fundación Baluarte...<br>
+                        DERECHO DE TANTEO Y RETRACTO: A favor de la Fundación...<br>
+                        PROHIBICIÓN DE DISPOSICIÓN SIN ANUENCIA..."
+                    </p>
+                    <p class="legal-text text-center">
+                        "FOUNDATION REGIME AFFECTION: The property is linked ob rem to the Statutes of the Baluarte Foundation...<br>
+                        RIGHT OF FIRST REFUSAL: In favor of the Foundation...<br>
+                        PROHIBITION OF DISPOSAL WITHOUT CONSENT..."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sales Pitch / CTA -->
+        <section id="contact" class="text-center" style="background-color: var(--color-primary); color: white;">
+            <div class="container">
+                <h2 class="text-gold"><span class="lang-es">¿Listo para el Oasís?</span><span class="lang-en">Ready for the Oasis?</span></h2>
+                <p style="max-width: 600px; margin: 0 auto 30px auto; color: #d1d5db;">
+                    <span class="lang-es">Esta nota en el registro es su garantía de que nunca tendrá un vecino que no sea de su mismo nivel.</span>
+                    <span class="lang-en">This note in the registry is your guarantee that you will never have a neighbor who is not of your same level.</span>
+                </p>
+                <a href="#" class="btn" style="background: var(--color-white); color: var(--color-primary); border-color: white;">
+                    <span class="lang-es">CONTACTAR GESTORÍA</span>
+                    <span class="lang-en">CONTACT MANAGEMENT</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 <span class="text-gold">Fundacion Baluarte</span> by Shima Special Investment. All rights reserved.</p>
+            <p style="font-size: 0.75rem; margin-top: 10px; opacity: 0.6;">
+                <span class="lang-es">El contenido de este documento es confidencial y para uso exclusivo de potenciales inversores acreditados.</span>
+                <span class="lang-en">The content of this document is confidential and for the exclusive use of potential accredited investors.</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Language Toggle Logic
+        function toggleLanguage() {
+            const body = document.body;
+            const currentLang = body.getAttribute('data-lang');
+            
+            if (currentLang === 'es') {
+                body.setAttribute('data-lang', 'en');
+            } else {
+                body.setAttribute('data-lang', 'es');
+            }
+        }
+    </script>
+</body>
+</html>
